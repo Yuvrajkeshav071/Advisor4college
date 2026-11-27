@@ -1,0 +1,820 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#092D63">
+<meta name="description" content="Explore engineering colleges and admission opportunities with Advisor4College.">
+<title>Advisor4College | Engineering Admissions 2027</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<style>
+:root{
+--navy:#092D63;
+--blue:#1685E8;
+--orange:#F47700;
+--amber:#FFB52E;
+--light:#F3F7FC;
+--text:#1F2937;
+--muted:#64748B;
+--white:#fff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:95px}
+body{font-family:Inter,sans-serif;color:var(--text);background:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.container{width:min(1160px,calc(100% - 40px));margin:auto}
+.section{padding:90px 0}
+
+.heading{text-align:center;max-width:700px;margin:0 auto 42px}
+.heading span{color:var(--orange);font-size:11px;font-weight:800;letter-spacing:2px}
+.heading h2{font:800 clamp(27px,4vw,40px)/1.2 Manrope;color:var(--navy);margin:13px 0}
+.heading p{font-size:13px;line-height:1.8;color:var(--muted)}
+
+.btn{
+display:inline-flex;align-items:center;justify-content:center;gap:9px;
+padding:14px 22px;border:0;border-radius:50px;
+background:linear-gradient(110deg,var(--orange),var(--amber));
+color:white;font-size:12px;font-weight:800;
+box-shadow:0 8px 22px #F4770030;transition:.3s
+}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #F4770040}
+.btn-blue{background:linear-gradient(120deg,var(--navy),var(--blue));box-shadow:0 8px 22px #092D6330}
+.btn-white{background:#fff;color:var(--navy);border:1px solid #dce5f1;box-shadow:none}
+
+/* NAVIGATION */
+header{position:fixed;top:0;width:100%;z-index:1000;padding:10px 0;transition:.3s}
+header.scrolled{background:#ffffffdf;backdrop-filter:blur(18px);box-shadow:0 5px 25px #092d6310}
+.navbar{
+height:62px;padding:0 18px;display:flex;align-items:center;
+justify-content:space-between;border-radius:17px;
+background:#ffffffd9;backdrop-filter:blur(18px);
+border:1px solid white;box-shadow:0 8px 30px #092d630a
+}
+.logo{font:800 23px Manrope;color:var(--navy);letter-spacing:-1px}
+.logo b{color:var(--orange)}
+.nav-links{display:flex;align-items:center;gap:24px}
+.nav-links a{font-size:12px;font-weight:700;color:#42536b}
+.nav-links a:hover{color:var(--orange)}
+.menu-btn{display:none;background:white;border:1px solid #e4ebf4;border-radius:10px;width:42px;height:42px;color:var(--navy);font-size:19px}
+
+/* HERO BACKGROUND */
+.hero{
+position:relative;isolation:isolate;overflow:hidden;
+padding:150px 0 100px;
+background:
+radial-gradient(ellipse at 85% 15%,#1685e82c,transparent 38%),
+radial-gradient(ellipse at 5% 90%,#f4770015,transparent 34%),
+linear-gradient(130deg,#fff,#eef5ff)
+}
+.hero:before{
+content:"";position:absolute;inset:0;z-index:-2;
+background-image:
+linear-gradient(#092d630b 1px,transparent 1px),
+linear-gradient(90deg,#092d630b 1px,transparent 1px);
+background-size:62px 62px;
+mask-image:linear-gradient(to bottom,black,transparent 95%)
+}
+.hero:after{
+content:"";position:absolute;z-index:-1;
+width:420px;height:420px;right:-160px;top:150px;
+border-radius:50%;background:#1685e824;filter:blur(90px);
+animation:glow 8s infinite alternate
+}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.tag{
+display:inline-flex;gap:8px;align-items:center;
+padding:10px 15px;border-radius:50px;
+background:#fff;border:1px solid #f4770050;
+color:#d36b0c;font-size:11px;font-weight:800
+}
+.hero h1{
+font:800 clamp(38px,5vw,62px)/1.1 Manrope;
+letter-spacing:-2.5px;color:var(--navy);margin:24px 0 18px
+}
+.hero h1 span{
+background:linear-gradient(100deg,var(--orange),var(--amber));
+-webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero-copy>p{font-size:14px;line-height:1.9;color:#586b83;max-width:530px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
+.trust{display:flex;flex-wrap:wrap;gap:15px 22px;margin-top:28px}
+.trust span{font-size:10px;font-weight:700;color:var(--muted)}
+.trust i{color:var(--orange);margin-right:5px}
+
+/* HERO IMAGE */
+.hero-art{position:relative}
+.hero-photo{
+height:440px;border:7px solid #ffffffb8;border-radius:28px;
+position:relative;overflow:hidden;
+background:linear-gradient(180deg,transparent 45%,#092d63b8),
+url("https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1100&q=85") center/cover;
+box-shadow:0 25px 70px #092d6325;
+animation:float 7s ease-in-out infinite
+}
+.photo-text{position:absolute;bottom:25px;left:25px;color:white}
+.photo-text h3{font:800 21px Manrope;margin-bottom:7px}
+.photo-text p{font-size:11px;color:#e1ebff}
+.floating{
+position:absolute;padding:16px;background:#ffffffeb;
+backdrop-filter:blur(15px);border:1px solid white;
+border-radius:15px;box-shadow:0 12px 35px #092d631c;
+animation:float 6s ease-in-out infinite
+}
+.floating strong{display:block;font-size:12px;color:var(--navy)}
+.floating small{font-size:10px;color:var(--muted)}
+.floating i{color:var(--orange);margin-right:6px}
+.float1{top:45px;left:-25px}
+.float2{bottom:40px;right:-20px;animation-delay:-3s}
+
+/* QUICK FEATURES */
+.quick{position:relative;margin-top:-30px;z-index:3}
+.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e4ebf4;border-radius:18px;overflow:hidden;box-shadow:0 15px 45px #092d6310}
+.quick-item{background:white;padding:22px;display:flex;align-items:center;gap:13px}
+.quick-icon{width:43px;height:43px;flex-shrink:0;display:grid;place-items:center;background:#fff0e4;color:var(--orange);border-radius:13px}
+.quick-item strong{font-size:12px;color:var(--navy)}
+.quick-item p{font-size:10px;color:var(--muted);margin-top:5px}
+
+/* ENQUIRY FORM */
+.form-section{padding:65px 0 35px}
+.form-card{
+max-width:850px;margin:auto;padding:35px;
+background:#ffffffeb;backdrop-filter:blur(18px);
+border:1px solid white;border-radius:24px;
+box-shadow:0 20px 60px #092d6315
+}
+.form-head{text-align:center;margin-bottom:25px}
+.form-head h2{font:800 27px Manrope;color:var(--navy);margin:12px 0 7px}
+.form-head p{font-size:12px;color:var(--muted)}
+.mode{display:flex;justify-content:center;gap:5px;padding:5px;background:#f2f6fb;border:1px solid #e1e9f3;border-radius:50px;width:max-content;max-width:100%;margin:0 auto 25px}
+.mode button{padding:12px 24px;border:0;border-radius:50px;background:transparent;color:#60728a;font-size:11px;font-weight:800}
+.mode button.active{background:var(--navy);color:white;box-shadow:0 5px 15px #092d6330}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field label{display:block;font-size:11px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.field input,.field select{
+width:100%;height:47px;padding:0 13px;border:1px solid #dfe7f1;
+border-radius:10px;background:#fbfdff;outline:none;font-size:12px;color:#334155
+}
+.field input:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #1685e815}
+.full{grid-column:1/-1}
+.submit{width:100%;margin-top:20px}
+.note{text-align:center;font-size:10px;color:#8492a5;margin-top:12px;line-height:1.6}
+
+/* COLLEGE CARDS */
+.colleges{background:#fff}
+.search{max-width:550px;margin:0 auto 30px;display:flex;padding:6px;background:#f7f9fc;border:1px solid #e1e8f1;border-radius:50px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;padding:0 15px;font-size:12px}
+.search button{width:42px;height:42px;border:0;border-radius:50%;background:var(--navy);color:white}
+.college-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.college-card{overflow:hidden;border:1px solid #e7edf5;border-radius:19px;background:white;transition:.35s}
+.college-card:hover{transform:translateY(-7px);box-shadow:0 18px 40px #092d6315}
+.college-img{height:185px;overflow:hidden;background:#eaf1fa}
+.college-img img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.college-card:hover img{transform:scale(1.07)}
+.college-info{padding:20px}
+.location{font-size:10px;color:var(--muted);margin-bottom:9px}
+.college-info h3{font:800 16px Manrope;color:var(--navy)}
+.college-info p{font-size:11px;color:var(--muted);line-height:1.7;margin-top:9px;min-height:40px}
+.college-foot{display:flex;justify-content:space-between;align-items:center;margin-top:15px;padding-top:13px;border-top:1px solid #edf1f6}
+.college-foot span{font-size:10px;color:#8592a5}
+.college-foot a{font-size:11px;font-weight:800;color:var(--orange)}
+
+/* BRANCHES */
+.branches{background:radial-gradient(circle at 100% 0,#dcecff,transparent 35%),#f2f6fc}
+.branch-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.branch-card{
+padding:23px;min-height:125px;border-radius:17px;
+background:#ffffffc9;backdrop-filter:blur(12px);
+border:1px solid white;transition:.3s
+}
+.branch-card:hover{transform:translateY(-6px);box-shadow:0 15px 35px #092d6310}
+.branch-card i{display:grid;place-items:center;width:39px;height:39px;border-radius:12px;background:#fff0e4;color:var(--orange);margin-bottom:13px}
+.branch-card h3{font-size:12px;line-height:1.6;color:var(--navy)}
+
+/* WHY US */
+.why-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:19px}
+.why-card{padding:25px;border:1px solid #e8edf4;border-radius:18px;background:white;transition:.3s}
+.why-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #092d6310}
+.why-icon{width:45px;height:45px;display:grid;place-items:center;border-radius:13px;background:#fff0e4;color:var(--orange);margin-bottom:16px}
+.why-card h3{font-size:14px;color:var(--navy);margin-bottom:9px}
+.why-card p{font-size:11px;color:var(--muted);line-height:1.8}
+
+/* ADMISSION PROCESS */
+.process{background:var(--light)}
+.process-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.process-card{padding:24px;border-radius:17px;background:white;border:1px solid #e7edf5}
+.process-number{font:800 30px Manrope;color:var(--orange)}
+.process-card h3{font-size:13px;color:var(--navy);margin:12px 0 8px}
+.process-card p{font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* FAQ */
+.faq-list{max-width:790px;margin:auto}
+.faq-item{border-bottom:1px solid #e5ebf3}
+.faq-question{width:100%;display:flex;justify-content:space-between;gap:15px;padding:19px 2px;border:0;background:transparent;color:var(--navy);text-align:left;font-size:13px;font-weight:800}
+.faq-question i{color:var(--orange);transition:.3s}
+.faq-answer{max-height:0;overflow:hidden;color:var(--muted);font-size:12px;line-height:1.8;transition:max-height .35s,padding .35s}
+.faq-item.open .faq-answer{max-height:180px;padding:0 2px 18px}
+.faq-item.open .faq-question i{transform:rotate(180deg)}
+
+/* CTA */
+.cta{
+position:relative;overflow:hidden;padding:60px 22px;text-align:center;
+border-radius:25px;background:linear-gradient(120deg,#092d63,#164b91);color:white
+}
+.cta:after{content:"";position:absolute;width:250px;height:250px;right:-100px;top:-130px;border-radius:50%;background:#1685e850;filter:blur(55px)}
+.cta h2{font:800 clamp(25px,4vw,36px) Manrope;position:relative}
+.cta p{font-size:12px;line-height:1.8;color:#dce8f8;margin:13px auto 23px;max-width:570px;position:relative}
+.cta .btn{position:relative}
+
+/* FOOTER */
+footer{background:#061d42;color:white;padding:48px 0 20px}
+.footer-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:30px}
+.footer-brand{font:800 24px Manrope}
+.footer-brand b{color:var(--orange)}
+.footer-about{max-width:370px;font-size:11px;line-height:1.9;color:#b9c9df;margin-top:12px}
+.footer-col h4{font-size:12px;margin-bottom:13px}
+.footer-col a{display:block;font-size:11px;color:#b9c9df;margin:10px 0}
+.copyright{text-align:center;margin-top:30px;padding-top:18px;border-top:1px solid #ffffff20;color:#91a8c7;font-size:10px}
+
+/* WHATSAPP */
+.whatsapp{position:fixed;right:20px;bottom:20px;z-index:900;width:53px;height:53px;border-radius:50%;background:#20c76a;color:white;display:grid;place-items:center;font-size:26px;box-shadow:0 8px 25px #0002;transition:.25s}
+.whatsapp:hover{transform:scale(1.1)}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes glow{from{transform:scale(.9)}to{transform:scale(1.12)}}
+
+/* TABLET */
+@media(max-width:1000px){
+.nav-links{gap:13px}
+.nav-links a{font-size:10px}
+.hero-grid{gap:35px}
+.hero-photo{height:380px}
+.branch-grid{grid-template-columns:repeat(3,1fr)}
+.process-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+/* MOBILE */
+@media(max-width:760px){
+.container{width:calc(100% - 32px)}
+.section{padding:70px 0}
+.navbar{height:57px;padding:0 12px}
+.logo{font-size:20px}
+.menu-btn{display:block}
+.navbar>.btn{display:none}
+.nav-links{
+position:absolute;top:73px;left:16px;right:16px;
+display:none;flex-direction:column;align-items:stretch;
+gap:0;padding:10px;background:#fffffff5;
+backdrop-filter:blur(18px);border:1px solid white;
+border-radius:16px;box-shadow:0 15px 35px #092d631c
+}
+.nav-links.open{display:flex}
+.nav-links a{padding:15px;border-bottom:1px solid #eef2f7;font-size:12px}
+.nav-links a:last-child{border:0}
+.hero{padding:120px 0 65px;min-height:auto}
+.hero-grid{grid-template-columns:1fr;gap:38px}
+.hero h1{font-size:clamp(38px,9vw,53px);letter-spacing:-2px}
+.hero-copy>p{font-size:13px}
+.hero-photo{height:clamp(270px,75vw,370px);border-radius:22px}
+.float1{left:-5px;top:20px}
+.float2{right:-5px;bottom:25px}
+.floating{padding:12px}
+.quick{margin-top:-22px}
+.quick-grid{grid-template-columns:1fr}
+.quick-item{padding:15px 18px}
+.form-section{padding-top:48px}
+.form-card{padding:23px 17px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.college-grid{grid-template-columns:1fr;max-width:470px;margin:auto}
+.college-img{height:205px}
+.branch-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.branch-card{padding:17px;min-height:115px}
+.why-grid{grid-template-columns:1fr;max-width:520px;margin:auto}
+.process-grid{grid-template-columns:1fr 1fr;gap:11px}
+.process-card{padding:18px}
+.footer-grid{grid-template-columns:1fr 1fr}
+.footer-grid>div:first-child{grid-column:1/-1}
+}
+
+/* SMALL PHONES */
+@media(max-width:390px){
+.container{width:calc(100% - 26px)}
+.hero h1{font-size:35px}
+.hero-actions{flex-direction:column}
+.hero-actions .btn{width:100%}
+.mode{width:100%}
+.mode button{flex:1;padding:11px 7px;font-size:10px}
+.branch-card h3{font-size:11px}
+.process-grid{grid-template-columns:1fr}
+.footer-grid{grid-template-columns:1fr}
+.footer-grid>div:first-child{grid-column:auto}
+.whatsapp{width:48px;height:48px;right:13px;bottom:13px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header id="header">
+<div class="container navbar">
+<a href="#" class="logo">Advisor<b>4</b>College</a>
+
+<nav class="nav-links" id="navLinks">
+<a href="#home">Home</a>
+<a href="#colleges">Colleges</a>
+<a href="#branches">Courses</a>
+<a href="#why">About Us</a>
+<a href="#faq">FAQs</a>
+</nav>
+
+<a href="#enquiry" class="btn">Free Counseling <i class="fa-solid fa-arrow-right"></i></a>
+<button class="menu-btn" id="menuBtn" aria-label="Toggle menu"><i class="fa-solid fa-bars"></i></button>
+</div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+
+<div class="hero-copy reveal">
+<span class="tag"><i class="fa-solid fa-sparkles"></i> ENGINEERING ADMISSIONS 2027</span>
+
+<h1>Find Your Dream <span>Engineering</span> College</h1>
+
+<p>Discover engineering colleges across India, explore different specializations and get personalized admission guidance to make informed decisions about your future.</p>
+
+<div class="hero-actions">
+<a href="#enquiry" class="btn btn-blue">Check Your Options <i class="fa-solid fa-arrow-right"></i></a>
+<a href="#colleges" class="btn btn-white">Explore Colleges <i class="fa-solid fa-compass"></i></a>
+</div>
+
+<div class="trust">
+<span><i class="fa-solid fa-check"></i> College Discovery</span>
+<span><i class="fa-solid fa-check"></i> Branch Guidance</span>
+<span><i class="fa-solid fa-check"></i> Admission Support</span>
+</div>
+</div>
+
+<div class="hero-art reveal">
+<div class="hero-photo">
+<div class="photo-text">
+<h3>Build Your Future in Engineering</h3>
+<p>Explore institutions. Discover opportunities.</p>
+</div>
+</div>
+
+<div class="floating float1">
+<strong><i class="fa-solid fa-building-columns"></i> Explore Colleges</strong>
+<small>Discover your options</small>
+</div>
+
+<div class="floating float2">
+<strong><i class="fa-solid fa-user-graduate"></i> Expert Guidance</strong>
+<small>Admission assistance</small>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- QUICK FEATURES -->
+<div class="container quick">
+<div class="quick-grid">
+<div class="quick-item"><div class="quick-icon"><i class="fa-solid fa-magnifying-glass"></i></div><div><strong>Discover Colleges</strong><p>Explore institutions and locations</p></div></div>
+<div class="quick-item"><div class="quick-icon"><i class="fa-solid fa-code-branch"></i></div><div><strong>Explore Branches</strong><p>Compare engineering specializations</p></div></div>
+<div class="quick-item"><div class="quick-icon"><i class="fa-solid fa-comments"></i></div><div><strong>Get Guidance</strong><p>Admission-related support</p></div></div>
+</div>
+</div>
+
+<!-- ENQUIRY FORM -->
+<section class="form-section" id="enquiry">
+<div class="container">
+<div class="form-card reveal">
+
+<div class="form-head">
+<span class="tag">START YOUR JOURNEY</span>
+<h2>Get Free Admission Counseling</h2>
+<p>Share your details to explore suitable engineering colleges.</p>
+</div>
+
+<div class="mode">
+<button class="active" data-mode="JEE Main" type="button">JEE Main</button>
+<button data-mode="Direct Admission" type="button">Direct Admission</button>
+</div>
+
+<form id="leadForm">
+<input type="hidden" id="modeValue" value="JEE Main">
+
+<div class="form-grid">
+
+<div class="field">
+<label for="name">Student Name *</label>
+<input id="name" required placeholder="Enter your full name">
+</div>
+
+<div class="field">
+<label for="mobile">Mobile Number *</label>
+<input id="mobile" required type="tel" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10-digit mobile number">
+</div>
+
+<div class="field">
+<label for="email">Email Address</label>
+<input id="email" type="email" placeholder="Enter email address">
+</div>
+
+<div class="field">
+<label for="rank">JEE Main Rank / Percentile</label>
+<input id="rank" placeholder="Enter rank or percentile">
+</div>
+
+<div class="field">
+<label for="branch">Preferred Branch</label>
+<select id="branch">
+<option value="">Select branch</option>
+<option>Computer Science Engineering</option>
+<option>Artificial Intelligence & ML</option>
+<option>Data Science</option>
+<option>Information Technology</option>
+<option>Electronics & Communication</option>
+<option>Mechanical Engineering</option>
+<option>Civil Engineering</option>
+<option>Electrical Engineering</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label for="location">Preferred Location</label>
+<select id="location">
+<option value="">Select location</option>
+<option>Delhi NCR</option>
+<option>Noida</option>
+<option>Greater Noida</option>
+<option>Ghaziabad</option>
+<option>Uttar Pradesh</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field full">
+<label for="budget">Annual Budget</label>
+<select id="budget">
+<option value="">Select budget</option>
+<option>Below ₹1 Lakh</option>
+<option>₹1–2 Lakhs</option>
+<option>₹2–3 Lakhs</option>
+<option>₹3–5 Lakhs</option>
+<option>Above ₹5 Lakhs</option>
+</select>
+</div>
+
+</div>
+
+<button class="btn btn-blue submit" type="submit">Submit Enquiry <i class="fa-brands fa-whatsapp"></i></button>
+<p class="note">Your information will be used to respond to your enquiry. This form sends details through WhatsApp and does not store them in a database.</p>
+</form>
+</div>
+</div>
+</section>
+
+<!-- COLLEGES -->
+<section class="section colleges" id="colleges">
+<div class="container">
+
+<div class="heading reveal">
+<span>COLLEGE DISCOVERY</span>
+<h2>Explore Engineering Colleges</h2>
+<p>Discover popular engineering institutions and explore their programmes, locations and admission-related information.</p>
+</div>
+
+<div class="search reveal">
+<input id="collegeSearch" placeholder="Search college or location..." type="search">
+<button aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+</div>
+
+<div class="college-grid" id="collegeGrid">
+
+<article class="college-card reveal" data-search="akgec ajay kumar garg ghaziabad">
+<div class="college-img"><img loading="lazy" src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=900&q=85" alt="Engineering campus"></div>
+<div class="college-info"><div class="location"><i class="fa-solid fa-location-dot"></i> Ghaziabad, UP</div><h3>Ajay Kumar Garg Engineering College</h3><p>Explore engineering programmes, institutional information and admission options.</p><div class="college-foot"><span>AKGEC</span><a href="#enquiry">Enquire Now →</a></div></div>
+</article>
+
+<article class="college-card reveal" data-search="jss academy technical education noida">
+<div class="college-img"><img loading="lazy" src="https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=900&q=85" alt="University campus"></div>
+<div class="college-info"><div class="location"><i class="fa-solid fa-location-dot"></i> Noida, UP</div><h3>JSS Academy of Technical Education</h3><p>Explore courses, campus information and current admission details.</p><div class="college-foot"><span>JSS Noida</span><a href="#enquiry">Enquire Now →</a></div></div>
+</article>
+
+<article class="college-card reveal" data-search="gl bajaj greater noida">
+<div class="college-img"><img loading="lazy" src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?auto=format&fit=crop&w=900&q=85" alt="College library"></div>
+<div class="college-info"><div class="location"><i class="fa-solid fa-location-dot"></i> Greater Noida, UP</div><h3>GL Bajaj Institute of Technology & Management</h3><p>Discover programmes and admission-related information.</p><div class="college-foot"><span>GL Bajaj</span><a href="#enquiry">Enquire Now →</a></div></div>
+</article>
+
+<article class="college-card reveal" data-search="niet noida institute engineering technology">
+<div class="college-img"><img loading="lazy" src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=85" alt="University students"></div>
+<div class="college-info"><div class="location"><i class="fa-solid fa-location-dot"></i> Greater Noida, UP</div><h3>Noida Institute of Engineering & Technology</h3><p>Explore engineering specializations and college information.</p><div class="college-foot"><span>NIET</span><a href="#enquiry">Enquire Now →</a></div></div>
+</article>
+
+<article class="college-card reveal" data-search="rkgit raj kumar goel ghaziabad">
+<div class="college-img"><img loading="lazy" src="https://images.unsplash.com/photo-1607237138185-eedd9c632b0b?auto=format&fit=crop&w=900&q=85" alt="Modern campus"></div>
+<div class="college-info"><div class="location"><i class="fa-solid fa-location-dot"></i> Ghaziabad, UP</div><h3>Raj Kumar Goel Institute of Technology</h3><p>Explore college information and available engineering options.</p><div class="college-foot"><span>RKGIT</span><a href="#enquiry">Enquire Now →</a></div></div>
+</article>
+
+<article class="college-card reveal" data-search="abes engineering college ghaziabad">
+<div class="college-img"><img loading="lazy" src="https://images.unsplash.com/photo-1568792923760-d70635a89fdc?auto=format&fit=crop&w=900&q=85" alt="Academic building"></div>
+<div class="college-info"><div class="location"><i class="fa-solid fa-location-dot"></i> Ghaziabad, UP</div><h3>ABES Engineering College</h3><p>Review institutional information and admission options.</p><div class="college-foot"><span>ABES</span><a href="#enquiry">Enquire Now →</a></div></div>
+</article>
+
+</div>
+<p id="noResults" style="display:none;text-align:center;color:#64748b;margin-top:25px">No matching colleges found.</p>
+</div>
+</section>
+
+<!-- BRANCHES -->
+<section class="section branches" id="branches">
+<div class="container">
+
+<div class="heading reveal">
+<span>EXPLORE SPECIALIZATIONS</span>
+<h2>Popular Engineering Branches</h2>
+<p>Explore different engineering disciplines and choose a specialization aligned with your interests.</p>
+</div>
+
+<div class="branch-grid">
+<div class="branch-card reveal"><i class="fa-solid fa-laptop-code"></i><h3>Computer Science Engineering</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-robot"></i><h3>Artificial Intelligence & ML</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-chart-line"></i><h3>Data Science</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-globe"></i><h3>Information Technology</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-microchip"></i><h3>Electronics & Communication</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-gears"></i><h3>Mechanical Engineering</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-building"></i><h3>Civil Engineering</h3></div>
+<div class="branch-card reveal"><i class="fa-solid fa-bolt"></i><h3>Electrical Engineering</h3></div>
+</div>
+</div>
+</section>
+
+<!-- WHY US -->
+<section class="section" id="why">
+<div class="container">
+
+<div class="heading reveal">
+<span>WHY ADVISOR4COLLEGE</span>
+<h2>Your College Search, Simplified</h2>
+<p>Get organized information and admission guidance to help make informed academic decisions.</p>
+</div>
+
+<div class="why-grid">
+
+<div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-compass"></i></div><h3>Personalized Guidance</h3><p>Explore college options based on your academic profile and preferences.</p></div>
+
+<div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-building-columns"></i></div><h3>College Information</h3><p>Discover college locations, courses and admission-related details.</p></div>
+
+<div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-code-branch"></i></div><h3>Branch Selection Support</h3><p>Understand engineering specializations and available programme options.</p></div>
+
+<div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-list-check"></i></div><h3>College Shortlisting</h3><p>Compare institutions according to location, branch and budget preferences.</p></div>
+
+<div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-headset"></i></div><h3>Admission Assistance</h3><p>Get help understanding application requirements and admission processes.</p></div>
+
+<div class="why-card reveal"><div class="why-icon"><i class="fa-solid fa-user-graduate"></i></div><h3>Student Support</h3><p>Get assistance with your engineering admission-related questions.</p></div>
+
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section class="section process">
+<div class="container">
+
+<div class="heading reveal">
+<span>HOW IT WORKS</span>
+<h2>Your Admission Journey</h2>
+<p>Four simple steps to begin exploring engineering colleges.</p>
+</div>
+
+<div class="process-grid">
+<div class="process-card reveal"><div class="process-number">01</div><h3>Submit Enquiry</h3><p>Share your basic academic and contact details.</p></div>
+<div class="process-card reveal"><div class="process-number">02</div><h3>Profile Discussion</h3><p>Discuss your rank, preferred branch and location.</p></div>
+<div class="process-card reveal"><div class="process-number">03</div><h3>Explore Colleges</h3><p>Review relevant college and course options.</p></div>
+<div class="process-card reveal"><div class="process-number">04</div><h3>Admission Guidance</h3><p>Understand the next steps in the admission process.</p></div>
+</div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+<div class="container">
+
+<div class="heading reveal">
+<span>COMMON QUESTIONS</span>
+<h2>Frequently Asked Questions</h2>
+<p>Answers to common engineering admission questions.</p>
+</div>
+
+<div class="faq-list">
+
+<div class="faq-item">
+<button class="faq-question">How can I find the right engineering college?<i class="fa-solid fa-chevron-down"></i></button>
+<div class="faq-answer">Explore institutions according to your academic profile, preferred branch, location, budget and current eligibility requirements.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">Is JEE Main compulsory for every college?<i class="fa-solid fa-chevron-down"></i></button>
+<div class="faq-answer">Admission routes and accepted entrance examinations vary by institution. Check the latest official eligibility criteria.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">Which engineering branch should I choose?<i class="fa-solid fa-chevron-down"></i></button>
+<div class="faq-answer">Consider your interests, strengths, academic goals and available programme options before selecting a branch.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">How can Advisor4College help me?<i class="fa-solid fa-chevron-down"></i></button>
+<div class="faq-answer">Advisor4College helps students explore college information, compare options and understand admission-related processes.</div>
+</div>
+
+<div class="faq-item">
+<button class="faq-question">Where can I verify admission dates and fees?<i class="fa-solid fa-chevron-down"></i></button>
+<div class="faq-answer">Refer to official college websites, current prospectuses and counselling authority notifications for updated information.</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+<div class="container">
+<div class="cta reveal">
+<h2>Ready to Explore Your Engineering Future?</h2>
+<p>Tell us your preferences and start discovering engineering colleges that match your goals.</p>
+<a href="#enquiry" class="btn">Get Free Counseling <i class="fa-solid fa-arrow-right"></i></a>
+</div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="footer-grid">
+<div>
+<div class="logo" style="color:white">Advisor<b>4</b>College</div>
+<p class="footer-about">Your college discovery and engineering admission guidance partner. Explore institutions, courses and make informed academic decisions.</p>
+</div>
+<div class="footer-col">
+<h4>Quick Links</h4>
+<a href="#home">Home</a>
+<a href="#colleges">Engineering Colleges</a>
+<a href="#branches">Courses & Branches</a>
+<a href="#why">About Us</a>
+</div>
+<div class="footer-col">
+<h4>Explore</h4>
+<a href="#process">Admission Process</a>
+<a href="#faq">FAQs</a>
+<a href="#enquiry">Admission Enquiry</a>
+</div>
+</div>
+<div class="copyright">© 2027 Advisor4College. All Rights Reserved.</div>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+
+// UPDATE WITH YOUR REAL WHATSAPP NUMBER
+const WHATSAPP_NUMBER = "91XXXXXXXXXX";
+
+// HEADER SCROLL EFFECT
+window.addEventListener("scroll",()=>{
+document.getElementById("header").classList.toggle("scrolled",window.scrollY>30);
+},{passive:true});
+
+// MOBILE MENU
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+navLinks.classList.toggle("open");
+menuBtn.innerHTML=navLinks.classList.contains("open")
+?'<i class="fa-solid fa-xmark"></i>'
+:'<i class="fa-solid fa-bars"></i>';
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+link.addEventListener("click",()=>{
+navLinks.classList.remove("open");
+menuBtn.innerHTML='<i class="fa-solid fa-bars"></i>';
+});
+});
+
+// ADMISSION MODE
+document.querySelectorAll(".mode button").forEach(btn=>{
+btn.addEventListener("click",()=>{
+document.querySelectorAll(".mode button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById("modeValue").value=btn.dataset.mode;
+});
+});
+
+// COLLEGE SEARCH
+const search=document.getElementById("collegeSearch");
+search.addEventListener("input",()=>{
+let count=0;
+document.querySelectorAll(".college-card").forEach(card=>{
+const match=card.innerText.toLowerCase().includes(search.value.toLowerCase());
+card.style.display=match?"":"none";
+if(match)count++;
+});
+document.getElementById("noResults").style.display=count?"none":"block";
+});
+
+// FAQ ACCORDION
+document.querySelectorAll(".faq-question").forEach(btn=>{
+btn.addEventListener("click",()=>{
+const item=btn.parentElement;
+const wasOpen=item.classList.contains("open");
+document.querySelectorAll(".faq-item").forEach(f=>f.classList.remove("open"));
+if(!wasOpen)item.classList.add("open");
+});
+});
+
+// SCROLL REVEAL
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("visible");
+observer.unobserve(entry.target);
+}
+});
+},{threshold:.12});
+
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+// WHATSAPP FORM
+document.getElementById("leadForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const mobile=document.getElementById("mobile").value.trim();
+
+if(!/^[0-9]{10}$/.test(mobile)){
+alert("Please enter a valid 10-digit mobile number.");
+return;
+}
+
+if(WHATSAPP_NUMBER.includes("X")){
+alert("Please add your real WhatsApp number in the JavaScript code.");
+return;
+}
+
+const data={
+name:document.getElementById("name").value.trim(),
+mobile,
+email:document.getElementById("email").value.trim()||"Not provided",
+mode:document.getElementById("modeValue").value,
+rank:document.getElementById("rank").value.trim()||"Not provided",
+branch:document.getElementById("branch").value||"Not selected",
+location:document.getElementById("location").value||"Not selected",
+budget:document.getElementById("budget").value||"Not selected"
+};
+
+const message=`Hello Advisor4College!
+
+I want engineering admission guidance.
+
+Student Name: ${data.name}
+Mobile: ${data.mobile}
+Email: ${data.email}
+Admission Mode: ${data.mode}
+JEE Rank/Percentile: ${data.rank}
+Preferred Branch: ${data.branch}
+Preferred Location: ${data.location}
+Annual Budget: ${data.budget}`;
+
+window.open(
+"https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),
+"_blank"
+);
+
+});
+
+</script>
+</body>
+</html>
+
